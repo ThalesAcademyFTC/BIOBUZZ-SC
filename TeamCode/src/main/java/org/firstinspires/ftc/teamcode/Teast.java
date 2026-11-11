@@ -10,7 +10,7 @@ public class Teast extends OpMode {
     boolean clawOpen = false;
 
     public void init(){
-        johnX = new Johnathan_X(this, Johnathan_X.Drivetrain.TEST);
+        johnX = new Johnathan_X(this, Johnathan_X.Drivetrain.JOHNX);
         clawOpen = johnX.clawGrip(clawOpen);
     }
     public void loop(){
