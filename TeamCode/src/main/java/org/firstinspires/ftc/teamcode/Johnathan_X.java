@@ -9,16 +9,17 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 import android.graphics.Color;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 
-
 public class Johnathan_X {
     private HardwareMap hwMap;
     LinearOpMode auton;
     OpMode teleop;
+
 
     public enum Drivetrain {
         JOHNX,
@@ -32,7 +33,7 @@ public class Johnathan_X {
     public DcMotor motorFL, motorFR, motorBL, motorBR, motorLaunch, motorViper;
     public DcMotor[] allDriveMotors;
     public Servo servoClaw;
-    public Limelight3A cam;
+    public Limelight3A LLCam;
     /*public IMU imu;
     private IMU.Parameters parameters;*/
     public AprilTagProcessor aprilTag;
@@ -199,9 +200,9 @@ public class Johnathan_X {
     }
 
     public void initCam() {
-        cam = hwMap.get(Limelight3A.class, "limelight");
-        cam.setPollRateHz(100); // Sets to check for data 100 times every second
-        cam.start(); // Tells Limelight to start looking
+        LLCam = hwMap.get(Limelight3A.class, "LLCam");
+        LLCam.setPollRateHz(100); // Sets to check for data 100 times every second
+        LLCam.start(); // Tells Limelight to start looking
     }
 
     public void turnRightDegrees(double degrees, double speed){
@@ -257,6 +258,9 @@ public class Johnathan_X {
         telem.addData("R", color.red);
         telem.addData("G", color.green);
         telem.addData("B", color.blue);
-        telem.update();
+    }
+
+    public void getDistance(){
+        telem.addData("Distance", theColorSensor.getDistance(DistanceUnit.MM) + "mm");
     }
 }
