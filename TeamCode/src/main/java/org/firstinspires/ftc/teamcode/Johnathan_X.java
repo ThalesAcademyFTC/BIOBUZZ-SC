@@ -73,10 +73,10 @@ public class Johnathan_X {
                 motorBL = hwMap.dcMotor.get("motorBL");
                 motorBR = hwMap.dcMotor.get("motorBR");
 
-                theColorSensor = hwMap.get(RevColorSensorV3.class, "theColorSensor");
+                //theColorSensor = hwMap.get(RevColorSensorV3.class, "theColorSensor");
                 motorLaunch = hwMap.dcMotor.get("motorLaunch");
-                motorViper = hwMap.dcMotor.get("motorViper");
-                servoClaw = hwMap.servo.get("servoClaw");
+                //motorViper = hwMap.dcMotor.get("motorViper");
+                //servoClaw = hwMap.servo.get("servoClaw");
 
                 allDriveMotors = new DcMotor[]{motorBR,motorBL,motorFL,motorFR};
                 motorBL.setDirection(DcMotorSimple.Direction.REVERSE);

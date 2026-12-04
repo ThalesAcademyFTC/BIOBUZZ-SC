@@ -25,10 +25,10 @@ public class Neastr extends LinearOpMode {
         if (opModeIsActive()) {
             while (loop){
                 LLR = johnX.LLCam.getLatestResult();
-                if (LLR != null) {
+                if (LLR != null && LLR.isValid()) {
                     telemetry.addData("X: ", LLR.getTx());
-                    if (Math.abs(LLR.getTx()) > 15) {
-                        johnX.moveRightInches(LLR.getTx(), 0.5);
+                    if (Math.abs(LLR.getTx()) > 5) {
+                        johnX.moveRightInches(LLR.getTx(), .5);
                     } else {
                         loop = false;
                     }
@@ -37,11 +37,20 @@ public class Neastr extends LinearOpMode {
                 }
                 telemetry.update();
             }
-            while (LLR == null){
-                sleep(rest);
-            }
-            while (Math.abs(LLR.getTa()) > .1){
-                johnX.moveForwardInches(LLR.getTa(), 0.5);
+            loop = true;
+            while (loop){
+                LLR = johnX.LLCam.getLatestResult();
+                if (LLR != null && LLR.isValid()) {
+                    telemetry.addData("Z: ", LLR.getTa());
+                    if (Math.abs(LLR.getTa()) > .002) {
+                        johnX.moveForwardInches(LLR.getTa(), 0.5);
+                    } else {
+                        loop = false;
+                    }
+                } else {
+                    telemetry.addLine("NULL");
+                }
+                telemetry.update();
             }
         }
     }

@@ -11,7 +11,7 @@ public class Teast extends OpMode {
 
     public void init(){
         johnX = new Johnathan_X(this, Johnathan_X.Drivetrain.JOHNX);
-        clawOpen = johnX.clawGrip(clawOpen);
+        //clawOpen = johnX.clawGrip(clawOpen);
     }
     public void loop(){
         double x = gamepad1.left_stick_x;
@@ -31,10 +31,13 @@ public class Teast extends OpMode {
             y /= 3;
             turn /= 2;
         }
+        /*
+        fl is backwards
 
+         */
         johnX.move(x, y, turn);
 
-        if (gamepad2.dpad_up){
+        /*if (gamepad2.dpad_up){
             if(gamepad2.a){
                 johnX.slideViper(.4);
             } else {
@@ -55,7 +58,7 @@ public class Teast extends OpMode {
             clawOpen = johnX.clawGrip(clawOpen);
         } else if (gamepad2.xWasReleased()){
             gamepad2.resetEdgeDetection();
-        }
+        }*/
 
         johnX.runLauncher(gamepad2.right_trigger);
     }
