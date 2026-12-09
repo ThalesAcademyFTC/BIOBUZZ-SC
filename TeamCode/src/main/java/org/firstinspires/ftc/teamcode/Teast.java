@@ -7,12 +7,12 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 @TeleOp(name = "Teast")
 public class Teast extends OpMode {
     private Johnathan_X johnX;
-    boolean clawOpen = false;
 
     public void init(){
         johnX = new Johnathan_X(this, Johnathan_X.Drivetrain.JOHNX);
-        //clawOpen = johnX.clawGrip(clawOpen);
+        //johnX.unlockIntake();
     }
+
     public void loop(){
         double x = gamepad1.left_stick_x;
         double y = gamepad1.left_stick_y;
@@ -26,40 +26,15 @@ public class Teast extends OpMode {
         if (gamepad1.left_stick_y > 0){
             y = -y;
         }
-        if (gamepad1.a){
+        if (gamepad1.right_trigger > .2){
             x /= 3;
             y /= 3;
             turn /= 2;
         }
-        /*
-        fl is backwards
 
-         */
         johnX.move(x, y, turn);
 
-        /*if (gamepad2.dpad_up){
-            if(gamepad2.a){
-                johnX.slideViper(.4);
-            } else {
-                johnX.slideViper(1);
-            }
-        } else if (gamepad2.dpad_down) {
-            if(gamepad2.a){
-                // Speed offset is slighter because it works with gravity rather than against it
-                johnX.slideViper(-.1);
-            } else {
-                johnX.slideViper(-1);
-            }
-        } else {
-            johnX.slideViper(0);
-        }
-
-        if (gamepad2.xWasPressed()){
-            clawOpen = johnX.clawGrip(clawOpen);
-        } else if (gamepad2.xWasReleased()){
-            gamepad2.resetEdgeDetection();
-        }*/
-
-        johnX.runLauncher(gamepad2.right_trigger);
+        //johnX.runIntake(gamepad2.left_trigger);
+        //johnX.runLauncher(gamepad2.right_trigger);
     }
 }

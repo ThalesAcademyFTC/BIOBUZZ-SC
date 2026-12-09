@@ -29,10 +29,11 @@ public class Johnathan_X {
 
     static private Drivetrain drive;
     static private Telemetry telem;
+
     public RevColorSensorV3 theColorSensor;
-    public DcMotor motorFL, motorFR, motorBL, motorBR, motorLaunch, motorViper;
+    public DcMotor motorFL, motorFR, motorBL, motorBR, motorLaunch, motorIntakeLow, motorIntakeHigh, motorViper;
     public DcMotor[] allDriveMotors;
-    public Servo servoClaw;
+    public Servo servoLock, servoClaw;
     public Limelight3A LLCam;
     /*public IMU imu;
     private IMU.Parameters parameters;*/
@@ -74,14 +75,16 @@ public class Johnathan_X {
                 motorBR = hwMap.dcMotor.get("motorBR");
 
                 //theColorSensor = hwMap.get(RevColorSensorV3.class, "theColorSensor");
-                motorLaunch = hwMap.dcMotor.get("motorLaunch");
-                //motorViper = hwMap.dcMotor.get("motorViper");
-                //servoClaw = hwMap.servo.get("servoClaw");
+                //motorLaunch = hwMap.dcMotor.get("motorLaunch");
+                //motorIntakeLow = hwMap.dcMotor.get("motorIntakeLow");
+                //motorIntakeHigh = hwMap.dcMotor.get("motorIntakeHigh");
+                //servoLock = hwMap.servo.get("servoLock");
 
                 allDriveMotors = new DcMotor[]{motorBR,motorBL,motorFL,motorFR};
-                motorBL.setDirection(DcMotorSimple.Direction.REVERSE);
                 motorFL.setDirection(DcMotorSimple.Direction.REVERSE);
-                motorLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
+                motorFR.setDirection(DcMotorSimple.Direction.REVERSE);
+                motorBL.setDirection(DcMotorSimple.Direction.REVERSE);
+                //motorLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
 
                 /*parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
                         RevHubOrientationOnRobot.LogoFacingDirection.FORWARD,
@@ -228,6 +231,34 @@ public class Johnathan_X {
         motorLaunch.setPower(speed);
     }
 
+    public void runIntake(double speed){
+        motorIntakeLow.setPower(speed);
+        motorIntakeHigh.setPower(speed);
+    }
+
+    public void outtake(double speed){
+        motorIntakeLow.setPower(-speed);
+        motorIntakeHigh.setPower(-speed);
+    }
+
+    public void unlockIntake(){
+        servoLock.setPosition(.5);
+    }
+
+    public void getHSV() {
+        final float[] hsvValue = new float[3];
+        NormalizedRGBA color = theColorSensor.getNormalizedColors();
+        Color.colorToHSV(color.toColor(), hsvValue);
+        telem.addData("R", color.red);
+        telem.addData("G", color.green);
+        telem.addData("B", color.blue);
+    }
+
+    public void getDistance(){
+        telem.addData("Distance", theColorSensor.getDistance(DistanceUnit.MM) + "mm");
+    }
+
+    // Unused functions go to the bottom, saved in case needed later
     public boolean clawGrip(boolean isOpen){
         if (isOpen){
             servoClaw.setPosition(.585);
@@ -251,16 +282,4 @@ public class Johnathan_X {
         motorViper.setPower(robotShowSpeed);
     }
 
-    public void getHSV() {
-        final float[] hsvValue = new float[3];
-        NormalizedRGBA color = theColorSensor.getNormalizedColors();
-        Color.colorToHSV(color.toColor(), hsvValue);
-        telem.addData("R", color.red);
-        telem.addData("G", color.green);
-        telem.addData("B", color.blue);
-    }
-
-    public void getDistance(){
-        telem.addData("Distance", theColorSensor.getDistance(DistanceUnit.MM) + "mm");
-    }
 }
