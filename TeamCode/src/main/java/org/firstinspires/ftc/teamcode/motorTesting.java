@@ -35,26 +35,27 @@ public class motorTesting extends OpMode {
             johnX.motorIntakeHigh.setPower(0);
         }
 
-        johnX.runLauncher(gamepad2.right_trigger);
+        johnX.runLauncher(gamepad1.right_trigger);
         if (!servoToggle) {
-            if (gamepad2.dpad_up) {
+            if (gamepad1.y) {
                 servoPos += .1;
                 servoToggle = true;
-            } else if (gamepad2.dpad_down) {
+            } else if (gamepad1.a) {
                 servoPos -= .1;
                 servoToggle = true;
-            } else if (gamepad2.dpad_right) {
+            } else if (gamepad1.x) {
                 servoPos += .01;
                 servoToggle = true;
-            } else if (gamepad2.dpad_left) {
+            } else if (gamepad1.b) {
                 servoPos -= .01;
                 servoToggle = true;
             }
         } else {
-            if (gamepad2.dpad_up || gamepad2.dpad_down || gamepad2.dpad_right || gamepad2.dpad_left){
+            if (!gamepad1.y && !gamepad1.a && !gamepad1.x && !gamepad1.b){
                 servoToggle = false;
             }
         }
+        johnX.servoLock.setPosition(servoPos);
         telemetry.addData("Servo Position:", servoPos);
         telemetry.update();
 
