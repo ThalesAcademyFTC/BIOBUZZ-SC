@@ -74,17 +74,17 @@ public class Johnathan_X {
                 motorBL = hwMap.dcMotor.get("motorBL");
                 motorBR = hwMap.dcMotor.get("motorBR");
 
-                //theColorSensor = hwMap.get(RevColorSensorV3.class, "theColorSensor");
-                //motorLaunch = hwMap.dcMotor.get("motorLaunch");
-                //motorIntakeLow = hwMap.dcMotor.get("motorIntakeLow");
-                //motorIntakeHigh = hwMap.dcMotor.get("motorIntakeHigh");
-                //servoLock = hwMap.servo.get("servoLock");
+                theColorSensor = hwMap.get(RevColorSensorV3.class, "theColorSensor");
+                motorLaunch = hwMap.dcMotor.get("motorLaunch");
+                motorIntakeLow = hwMap.dcMotor.get("motorIntakeLow");
+                motorIntakeHigh = hwMap.dcMotor.get("motorIntakeHigh");
+                servoLock = hwMap.servo.get("servoLock");
 
                 allDriveMotors = new DcMotor[]{motorBR,motorBL,motorFL,motorFR};
                 motorFL.setDirection(DcMotorSimple.Direction.REVERSE);
                 motorFR.setDirection(DcMotorSimple.Direction.REVERSE);
                 motorBL.setDirection(DcMotorSimple.Direction.REVERSE);
-                //motorLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
+                motorLaunch.setDirection(DcMotorSimple.Direction.REVERSE);
 
                 /*parameters = new IMU.Parameters(new RevHubOrientationOnRobot(
                         RevHubOrientationOnRobot.LogoFacingDirection.FORWARD,

@@ -10,7 +10,7 @@ public class Teast extends OpMode {
 
     public void init(){
         johnX = new Johnathan_X(this, Johnathan_X.Drivetrain.JOHNX);
-        //johnX.unlockIntake();
+        johnX.unlockIntake();
     }
 
     public void loop(){
@@ -34,7 +34,7 @@ public class Teast extends OpMode {
 
         johnX.move(x, y, turn);
 
-        //johnX.runIntake(gamepad2.left_trigger);
-        //johnX.runLauncher(gamepad2.right_trigger);
+        johnX.runIntake(gamepad2.left_trigger);
+        johnX.runLauncher(gamepad2.right_trigger);
     }
 }
