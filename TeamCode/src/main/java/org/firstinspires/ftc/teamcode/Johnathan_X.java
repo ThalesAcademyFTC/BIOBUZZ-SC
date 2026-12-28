@@ -82,7 +82,7 @@ public class Johnathan_X {
 
                 allDriveMotors = new DcMotor[]{motorBR,motorBL,motorFL,motorFR};
                 motorFL.setDirection(DcMotorSimple.Direction.REVERSE);
-                motorFR.setDirection(DcMotorSimple.Direction.REVERSE);
+                //motorFR.setDirection(DcMotorSimple.Direction.REVERSE);
                 motorBL.setDirection(DcMotorSimple.Direction.REVERSE);
                 motorIntakeLow.setDirection(DcMotorSimple.Direction.REVERSE);
 
