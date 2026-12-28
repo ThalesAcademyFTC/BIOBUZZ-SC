@@ -52,8 +52,13 @@ public class Teast extends OpMode {
             johnX.motorLaunch.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         } else if (gamepad2.aWasPressed()){
             johnX.motorLaunch.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        } else if (gamepad2.yWasPressed()){
+            johnX.activatePollen();
+        } else if (gamepad2.bWasPressed()){
+            johnX.activateNectar();;
         } else {
             gamepad2.resetEdgeDetection();
         }
+
     }
 }

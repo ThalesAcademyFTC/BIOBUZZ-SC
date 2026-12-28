@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -33,7 +34,8 @@ public class Johnathan_X {
     public RevColorSensorV3 theColorSensor;
     public DcMotor motorFL, motorFR, motorBL, motorBR, motorLaunch, motorIntakeLow, motorIntakeHigh, motorViper;
     public DcMotor[] allDriveMotors;
-    public Servo servoLock, servoClaw;
+    public Servo servoLock, servoClaw, pollenActuator, nectarActuator;
+    public CRServo pollenServo, nectarServo;
     public Limelight3A LLCam;
     /*public IMU imu;
     private IMU.Parameters parameters;*/
@@ -79,6 +81,10 @@ public class Johnathan_X {
                 motorIntakeLow = hwMap.dcMotor.get("motorIntakeLow");
                 motorIntakeHigh = hwMap.dcMotor.get("motorIntakeHigh");
                 servoLock = hwMap.servo.get("servoLock");
+                pollenServo = hwMap.get(CRServo.class, "Pollen Transport Wheel");
+                nectarServo = hwMap.get(CRServo.class, "Nectar Transport Wheel");
+                pollenActuator = hwMap.servo.get("Pollen Actuator");
+                nectarActuator = hwMap.servo.get("Nectar Actuator");
 
                 allDriveMotors = new DcMotor[]{motorBR,motorBL,motorFL,motorFR};
                 motorFL.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -223,16 +229,33 @@ public class Johnathan_X {
         resetDriveEncoders();
     }
 
-    public void turnLeftDegrees(double degrees, double speed){
+    public void  turnLeftDegrees(double degrees, double speed){
         turnRightDegrees(-degrees, -speed);
     }
 
     public void runLauncher(double speed){
         motorLaunch.setPower(speed);
+        pollenServo.setPower(-speed);
+        nectarServo.setPower(speed);
+
+
+    }
+    public void activatePollen(){
+        pollenActuator.setPosition(.3);
+    }
+    public void activateNectar(){;
+        nectarActuator.setPosition(.45);
+    }
+    public void deactivatePollen(){
+        pollenActuator.setPosition(.5);
+    }
+    public void deactivateNectar(){
+        nectarActuator.setPosition(.3);
     }
 
-    public void runIntake(double speed){
-        motorIntakeLow.setPower(speed);
+
+        public void runIntake(double speed){
+        motorIntakeLow.setPower(-speed);
         motorIntakeHigh.setPower(speed);
     }
 
